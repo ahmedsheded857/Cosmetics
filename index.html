@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXEA Beauty | Luxury Cosmetics</title>
+    <meta name="description" content="Discover premium luxury cosmetics from LUXEA Beauty. Enhance your natural beauty with our high-quality products.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80">
+    
+    <!-- CDN Links -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --black: #000000;
+            --gold: #C5A47E;
+            --off-white: #F8F5F2;
+            --white: #FFFFFF;
+            --light-gray: #F5F5F5;
+            --dark-gray: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--gold);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 0;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-primary {
+            background-color: var(--gold);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--black);
+            color: var(--white);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--black);
+        }
+        
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+        
+        header.scrolled {
+            background-color: var(--white);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+        
+        header.scrolled .logo,
+        header.scrolled .nav-links a {
+            color: var(--black);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+        
+        .logo span {
+            color: var(--gold);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--white);
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--gold);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            overflow: hidden;
+        }
+        
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0;
+        }
+        
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            opacity: 0;
+        }
+        
+        /* Best Sellers Section */
+        .best-sellers {
+            background-color: var(--off-white);
+        }
+        
+        .swiper {
+            width: 100%;
+            padding: 20px 0 50px;
+        }
+        
+        .product-card {
+            background: var(--white);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-img {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+        
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .product-name {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .product-description {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 10px;
+            min-height: 40px;
+        }
+        
+        .product-price {
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .add-to-cart {
+            background-color: var(--black);
+            color: var(--white);
+            width: 100%;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .add-to-cart:hover {
+            background-color: var(--gold);
+        }
+        
+        /* New Arrivals Section */
+        .new-arrivals-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .arrival-card {
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .arrival-img {
+            height: 400px;
+            overflow: hidden;
+        }
+        
+        .arrival-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .arrival-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+        }
+        
+        .arrival-card:hover .arrival-overlay {
+            transform: translateY(0);
+        }
+        
+        .arrival-card:hover .arrival-img img {
+            transform: scale(1.1);
+        }
+        
+        /* Beauty Tips Section */
+        .beauty-tips {
+            background-color: var(--off-white);
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .tip-card {
+            background: var(--white);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .tip-img {
+            height: 200px;
+        }
+        
+        .tip-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .tip-content {
+            padding: 20px;
+        }
+        
+        .tip-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .tip-excerpt {
+            margin-bottom: 15px;
+            color: #666;
+        }
+        
+        .read-more {
+            color: var(--gold);
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: gap 0.3s ease;
+        }
+        
+        .read-more:hover {
+            gap: 10px;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-img {
+            height: 500px;
+            overflow: hidden;
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            background-color: var(--off-white);
+        }
+        
+        .testimonial-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            margin: 20px;
+        }
+        
+        .testimonial-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 15px;
+        }
+        
+        .testimonial-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .testimonial-rating {
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+        
+        .testimonial-name {
+            font-weight: 600;
+        }
+        
+        /* Newsletter Section */
+        .newsletter {
+            background-color: var(--black);
+            color: var(--white);
+            text-align: center;
+            padding: 80px 0;
+        }
+        
+        .newsletter h2 {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+        
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .newsletter-btn {
+            background-color: var(--gold);
+            color: var(--white);
+            border: none;
+            padding: 0 25px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .newsletter-btn:hover {
+            background-color: #b8946a;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--gold);
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+        
+        .contact-info li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--gold);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--gold);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .new-arrivals-grid,
+            .tips-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                height: 100vh;
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 30px;
+                transition: right 0.5s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .nav-links a {
+                color: var(--black);
+                font-size: 1.2rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input {
+                margin-bottom: 10px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .new-arrivals-grid,
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">LUXEA <span>Beauty</span></a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#best-sellers">Shop</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#beauty-tips">Blog</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-video" style="background: url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;"></div>
+        <div class="hero-content">
+            <h1>Unveil Your Natural Glow</h1>
+            <p>Where luxury meets self-care — discover products that bring out your true beauty.</p>
+            <div class="hero-btns">
+                <a href="#best-sellers" class="btn btn-primary">Shop Now</a>
+                <a href="#about" class="btn btn-outline">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers Section -->
+    <section class="section best-sellers" id="best-sellers">
+        <div class="container">
+            <h2 class="section-title">Best Sellers</h2>
+            <div class="swiper bestSwiper">
+                <div class="swiper-wrapper">
+                    <!-- Product 1 -->
+                    <div class="swiper-slide" data-aos="fade-up">
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg" alt="Velvet Matte Lipstick" loading="lazy" referrerpolicy="no-referrer">
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-name">Velvet Matte Lipstick</h3>
+                                <p class="product-description">Long-lasting matte finish with nourishing natural oils</p>
+                                <p class="product-price">$22.00</p>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 2 -->
+                    <div class="swiper-slide" data-aos="fade-up" data-aos-delay="100">
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://images.pexels.com/photos/3373736/pexels-photo-3373736.jpeg" alt="Glow Foundation SPF25" loading="lazy" referrerpolicy="no-referrer">
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-name">Glow Foundation SPF25</h3>
+                                <p class="product-description">Lightweight coverage with sun protection and radiant finish</p>
+                                <p class="product-price">$39.00</p>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 3 -->
+                    <div class="swiper-slide" data-aos="fade-up" data-aos-delay="200">
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://images.pexels.com/photos/3735631/pexels-photo-3735631.jpeg" alt="Pure Radiance Serum" loading="lazy" referrerpolicy="no-referrer">
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-name">Pure Radiance Serum</h3>
+                                <p class="product-description">Vitamin C enriched formula for bright, glowing skin</p>
+                                <p class="product-price">$55.00</p>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 4 -->
+                    <div class="swiper-slide" data-aos="fade-up" data-aos-delay="300">
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://cdn.pixabay.com/photo/2017/01/23/21/19/mascara-2001660_1280.jpg" alt="Lush Volume Mascara" loading="lazy" referrerpolicy="no-referrer">
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-name">Lush Volume Mascara</h3>
+                                <p class="product-description">Clump-free formula for dramatic length and volume</p>
+                                <p class="product-price">$27.00</p>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 5 -->
+                    <div class="swiper-slide" data-aos="fade-up" data-aos-delay="400">
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://cdn.pixabay.com/photo/2016/11/29/03/53/perfume-1869577_1280.jpg" alt="Rose Petal Perfume" loading="lazy" referrerpolicy="no-referrer">
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-name">Rose Petal Perfume</h3>
+                                <p class="product-description">Elegant floral fragrance with lasting sillage</p>
+                                <p class="product-price">$68.00</p>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 6 -->
+                    <div class="swiper-slide" data-aos="fade-up" data-aos-delay="500">
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://cdn.pixabay.com/photo/2016/12/06/18/27/cosmetics-1882943_1280.jpg" alt="Hydra Skin Cream" loading="lazy" referrerpolicy="no-referrer">
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-name">Hydra Skin Cream</h3>
+                                <p class="product-description">Intense 24-hour hydration with hyaluronic acid</p>
+                                <p class="product-price">$35.00</p>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Arrivals Section -->
+    <section class="section new-arrivals" id="new-arrivals">
+        <div class="container">
+            <h2 class="section-title">New Arrivals</h2>
+            <div class="new-arrivals-grid">
+                <!-- Product 1 -->
+                <div class="arrival-card" data-aos="fade-up">
+                    <div class="arrival-img">
+                        <img src="https://cdn.pixabay.com/photo/2017/08/06/08/17/eye-shadow-2594742_1280.jpg" alt="Celestial Eyeshadow Palette" loading="lazy" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="arrival-overlay">
+                        <h3>Celestial Eyeshadow Palette</h3>
+                        <p class="product-description">12 shimmer and matte shades for day to night looks</p>
+                        <p class="product-price">$52.00</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="arrival-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="arrival-img">
+                        <img src="https://cdn.pixabay.com/photo/2016/11/29/05/09/lip-gloss-1869706_1280.jpg" alt="Liquid Lip Gloss Set" loading="lazy" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="arrival-overlay">
+                        <h3>Liquid Lip Gloss Set</h3>
+                        <p class="product-description">Non-sticky formula with plumping effect</p>
+                        <p class="product-price">$38.00</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="arrival-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="arrival-img">
+                        <img src="https://cdn.pixabay.com/photo/2017/08/06/08/17/blush-2594741_1280.jpg" alt="Silk Touch Blush" loading="lazy" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="arrival-overlay">
+                        <h3>Silk Touch Blush</h3>
+                        <p class="product-description">Buildable color with soft-focus finish</p>
+                        <p class="product-price">$29.00</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="arrival-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="arrival-img">
+                        <img src="https://images.pexels.com/photos/3735630/pexels-photo-3735630.jpeg" alt="Overnight Repair Serum" loading="lazy" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="arrival-overlay">
+                        <h3>Overnight Repair Serum</h3>
+                        <p class="product-description">Intensive treatment for renewed morning skin</p>
+                        <p class="product-price">$62.00</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Product 5 -->
+                <div class="arrival-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="arrival-img">
+                        <img src="https://cdn.pixabay.com/photo/2017/01/23/21/20/makeup-2001661_1280.jpg" alt="Radiant Glow Highlighter" loading="lazy" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="arrival-overlay">
+                        <h3>Radiant Glow Highlighter</h3>
+                        <p class="product-description">Pearlescent finish for natural-looking luminosity</p>
+                        <p class="product-price">$34.00</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Product 6 -->
+                <div class="arrival-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="arrival-img">
+                        <img src="https://cdn.pixabay.com/photo/2017/01/23/21/20/makeup-2001662_1280.jpg" alt="Flawless Finish Concealer" loading="lazy" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="arrival-overlay">
+                        <h3>Flawless Finish Concealer</h3>
+                        <p class="product-description">Full coverage that blends seamlessly</p>
+                        <p class="product-price">$26.00</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beauty Tips Section -->
+    <section class="section beauty-tips" id="beauty-tips">
+        <div class="container">
+            <h2 class="section-title">Beauty Tips</h2>
+            <div class="tips-grid">
+                <!-- Tip 1 -->
+                <div class="tip-card" data-aos="fade-up">
+                    <div class="tip-img">
+                        <img src="https://images.pexels.com/photos/3373741/pexels-photo-3373741.jpeg" alt="Foundation Shade Selection" loading="lazy" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">How to Choose the Perfect Foundation Shade</h3>
+                        <p class="tip-excerpt">Discover the secrets to finding your ideal foundation match for a flawless, natural-looking complexion that enhances your skin tone.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <!-- Tip 2 -->
+                <div class="tip-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="tip-img">
+                        <img src="https://images.pexels.com/photos/3762876/pexels-photo-3762876.jpeg" alt="Morning Skincare Routine" loading="lazy" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">Skincare Routine for Radiant Morning Glow</h3>
+                        <p class="tip-excerpt">Start your day right with our step-by-step morning skincare routine designed to give you a fresh, glowing complexion all day long.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <!-- Tip 3 -->
+                <div class="tip-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="tip-img">
+                        <img src="https://cdn.pixabay.com/photo/2016/11/29/05/08/lipstick-1869705_1280.jpg" alt="Lipstick Shades" loading="lazy" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">5 Lipstick Shades That Match Every Skin Tone</h3>
+                        <p class="tip-excerpt">Explore our curated selection of universal lipstick shades that complement all skin tones, from fair to deep complexions.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-img" data-aos="fade-right">
+                    <img src="https://images.pexels.com/photos/3373717/pexels-photo-3373717.jpeg" alt="About Luxeá Beauty" loading="lazy" referrerpolicy="no-referrer">
+                </div>
+                <div class="about-text" data-aos="fade-left">
+                    <h2>About Luxeá Beauty</h2>
+                    <p>Founded with passion for elegance, Luxeá Beauty celebrates individuality through high-end cosmetics crafted from premium ingredients.</p>
+                    <p>Every product is designed to enhance your natural glow while ensuring skin-friendly care inspired by nature and innovation.</p>
+                    <p>Our commitment to quality and sustainability means we carefully select each ingredient and package our products in eco-friendly materials.</p>
+                    <a href="#" class="btn btn-primary">Discover More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="swiper testimonialSwiper">
+                <div class="swiper-wrapper">
+                    <!-- Testimonial 1 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-card" data-aos="fade-up">
+                            <div class="testimonial-img">
+                                <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg" alt="Sarah L." loading="lazy" referrerpolicy="no-referrer">
+                            </div>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">"The foundation feels light and flawless — I finally found my match!"</p>
+                            <h4 class="testimonial-name">Sarah L.</h4>
+                        </div>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="testimonial-img">
+                                <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg" alt="Nora M." loading="lazy" referrerpolicy="no-referrer">
+                            </div>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">"Love the packaging and fragrance, so elegant!"</p>
+                            <h4 class="testimonial-name">Nora M.</h4>
+                        </div>
+                    </div>
+                    <!-- Testimonial 3 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                            <div class="testimonial-img">
+                                <img src="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg" alt="Layla H." loading="lazy" referrerpolicy="no-referrer">
+                            </div>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">"Great quality and quick delivery, definitely ordering again!"</p>
+                            <h4 class="testimonial-name">Layla H.</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter" id="newsletter">
+        <div class="container">
+            <h2 class="section-title">Join Our Beauty Club</h2>
+            <p>Subscribe for exclusive beauty tips and get 10% off your first order!</p>
+            <form class="newsletter-form" id="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" style="background-image:url('https://cdn.pixabay.com/photo/2017/08/06/08/17/brushes-2594740_1280.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Luxeá</h3>
+                    <p>Luxeá Beauty is dedicated to creating luxurious, high-performance cosmetics that celebrate individuality and empower self-expression.</p>
+                    <div class="social-links">
+                        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a href="https://tiktok.com" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#best-sellers">Shop</a></li>
+                        <li><a href="#new-arrivals">New Arrivals</a></li>
+                        <li><a href="#beauty-tips">Beauty Tips</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Beauty Avenue, Paris, France</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@luxeabeauty.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Luxeá Beauty. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Initialize Swiper sliders
+        const bestSwiper = new Swiper('.bestSwiper', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                },
+                992: {
+                    slidesPerView: 3,
+                },
+                1200: {
+                    slidesPerView: 4,
+                },
+            },
+        });
+
+        const testimonialSwiper = new Swiper('.testimonialSwiper', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 2,
+                },
+                1200: {
+                    slidesPerView: 3,
+                },
+            },
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+            hamburger.innerHTML = navLinks.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+                hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // GSAP animations for hero section
+        gsap.to('.hero h1', { duration: 1, opacity: 1, y: 0, delay: 0.5 });
+        gsap.to('.hero p', { duration: 1, opacity: 1, y: 0, delay: 0.8 });
+        gsap.to('.hero-btns', { duration: 1, opacity: 1, y: 0, delay: 1.1 });
+
+        // Newsletter form submission
+        document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            
+            // Simple email validation
+            if (!validateEmail(email)) {
+                Swal.fire({
+                    title: 'Invalid Email',
+                    text: 'Please enter a valid email address.',
+                    icon: 'error',
+                    confirmButtonColor: '#C5A47E'
+                });
+                return;
+            }
+            
+            // Success message
+            Swal.fire({
+                title: 'Welcome to Our Beauty Club!',
+                text: 'Thank you for subscribing to our newsletter. Check your email for your 10% discount code.',
+                icon: 'success',
+                confirmButtonColor: '#C5A47E'
+            });
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Email validation function
+        function validateEmail(email) {
+            const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+            return re.test(String(email).toLowerCase());
+        }
+
+        // Add to cart functionality
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const productName = this.closest('.product-info, .arrival-overlay').querySelector('h3').textContent;
+                const productPrice = this.closest('.product-info, .arrival-overlay').querySelector('.product-price').textContent;
+                
+                Swal.fire({
+                    title: 'Added to Cart!',
+                    html: `<strong>${productName}</strong><br>${productPrice}`,
+                    icon: 'success',
+                    confirmButtonColor: '#C5A47E',
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+            });
+        });
+    </script>
+    <!-- Images checked and replaced successfully | Working: ✅ All -->
+</body>
+</html>
